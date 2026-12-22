@@ -1,20 +1,20 @@
-# GlyphGaze — Eye ASCII Studio
+# Eye-Glaze — Eye ASCII Animation Studio
 
-A tiny static, mobile-first webpage for generating animated ASCII-style eye art from a photo and recording a short WebM video.
+[Live website & version selector](https://eye-glaze.onrender.com/)
+
+## Version history
+
+| Version | Live demo | Source | Highlights |
+| --- | --- | --- | --- |
+| **V2.0 — Latest** | [Launch V2.0](https://eye-glaze.onrender.com/V2.0/) | [V2.0 source](V2.0/index.html) | Eye detection with manual crop fallback, six cinematic presets, secret message mode, social-media aspect ratios, MP4/WebM export depending on browser support |
+| **V1.0 — Original** | [Launch V1.0](https://eye-glaze.onrender.com/V1.0/) | [V1.0 source](V1.0/index.html) | Original standalone ASCII image animation prototype with four colour modes |
+
+The original V1.0 HTML is preserved without modification. New releases live in their own version directories so visitors can compare them.
 
 ## Run locally
 
-Open `index.html` in Chrome/Edge. No installation, API key, hosting, upload, AI service, or backend is required.
+Open the root `index.html` in a browser to select a release, or open the HTML file inside a version folder. V2 auto-detection loads a MediaPipe runtime and model from public CDNs; manual cropping does not require it. No paid AI API or backend is needed.
 
-## Deploy to Render
+## Hosting
 
-1. Create a GitHub repository and upload `index.html` and `README.md` to it.
-2. In Render select **New → Static Site**, connect the repository.
-3. Set Build Command to `echo ready` and Publish Directory to `.` (repository root).
-4. Deploy. Static hosting may be free within Render's current included usage.
-
-## How it works
-
-Canvas draws sampled image pixels as changing ASCII glyphs. It introduces slight image drift and a blinking-like horizontal scan pulse. This is *not* an AI-generated realistic blink and does *not* infer eyelids from a single still photo. For true photorealistic blink, use a blinking source video or a more sophisticated face/eye animation model.
-
-Uses `canvas.captureStream()` + `MediaRecorder` to export a WebM video. Browser support varies. No video is uploaded anywhere.
+The repository is deployed as a Render static site from the `main` branch. The root directory contains the version selector and both version folders. Browser video recording and export formats depend on device capabilities. Eye-Glaze creates stylized animations; it does not generate anatomically realistic blinking from a still photograph.
